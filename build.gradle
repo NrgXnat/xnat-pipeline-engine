@@ -298,6 +298,8 @@ task copyDependencies(type: Copy) {
 }
 
 task copyResources(type: Copy) {
+    // modules may replace an engine file of the same name, as they could before Gradle 7
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
     from resources
     into destination
     exclude ".*/**"
@@ -306,6 +308,8 @@ task copyResources(type: Copy) {
 }
 
 task copyScripts(type: Copy) {
+    // modules may replace an engine file of the same name, as they could before Gradle 7
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
     from scripts
     into destination
     exclude ".*/**"
@@ -322,6 +326,8 @@ task copyScripts(type: Copy) {
 }
 
 task copyBinaries(type: Copy) {
+    // modules may replace an engine file of the same name, as they could before Gradle 7
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
     from binaries
     into destination
     exclude ".*/**"
