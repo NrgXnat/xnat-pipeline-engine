@@ -117,7 +117,10 @@ if (hasProperty("modulePaths")) {
 }
 println ""
 moduleRoots.each { root ->
-    root.eachDirMatch(~/^(?!\.).*/) { File module ->
+    // In name order, so that the same module wins every time when two of them ship the same file.
+    def modules = []
+    root.eachDirMatch(~/^(?!\.).*/) { File module -> modules.add module }
+    modules.sort { it.name }.each { File module ->
         def folders = []
         module.eachDirMatch(~/resources/) { match ->
             folders.add match
