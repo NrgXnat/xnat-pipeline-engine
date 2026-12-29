@@ -117,7 +117,8 @@ if (hasProperty("modulePaths")) {
 }
 println ""
 moduleRoots.each { root ->
-    // In name order, so that the same module wins every time when two of them ship the same file.
+    // The roots are read in the order given (modules in this folder first), and the modules of each root in name order.
+    // When several modules ship the same file, the last one wins, so it is the same one every time.
     def modules = []
     root.eachDirMatch(~/^(?!\.).*/) { File module -> modules.add module }
     modules.sort { it.name }.each { File module ->
