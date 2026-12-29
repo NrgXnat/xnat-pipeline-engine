@@ -117,7 +117,11 @@ if (hasProperty("modulePaths")) {
 }
 println ""
 moduleRoots.each { root ->
-    root.eachDirMatch(~/^(?!\.).*/) { File module ->
+    // The roots are read in the order given (modules in this folder first), and the modules of each root in name order.
+    // When several modules ship the same file, the last one wins, so it is the same one every time.
+    def modules = []
+    root.eachDirMatch(~/^(?!\.).*/) { File module -> modules.add module }
+    modules.sort { it.name }.each { File module ->
         def folders = []
         module.eachDirMatch(~/resources/) { match ->
             folders.add match
@@ -298,6 +302,8 @@ task copyDependencies(type: Copy) {
 }
 
 task copyResources(type: Copy) {
+    // modules may replace an engine file of the same name, as they could before Gradle 7
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
     from resources
     into destination
     exclude ".*/**"
@@ -306,6 +312,8 @@ task copyResources(type: Copy) {
 }
 
 task copyScripts(type: Copy) {
+    // modules may replace an engine file of the same name, as they could before Gradle 7
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
     from scripts
     into destination
     exclude ".*/**"
@@ -322,6 +330,8 @@ task copyScripts(type: Copy) {
 }
 
 task copyBinaries(type: Copy) {
+    // modules may replace an engine file of the same name, as they could before Gradle 7
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
     from binaries
     into destination
     exclude ".*/**"
